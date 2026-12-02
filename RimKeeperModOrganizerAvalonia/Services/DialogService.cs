@@ -126,12 +126,20 @@ public static class StorageDialog
         string defaultExtension = "*.*",
         Window? owner = null,
         string? startLocation = null,
-        string? SuggestedFileName = null)
+        string? SuggestedFileName = null,
+        bool showOverwritePrompt = true)
     {
         var topLevel = WindowLocator.GetTopLevel(owner);
         if (topLevel == null) return null;
 
-        var options = new FilePickerSaveOptions { Title = title, SuggestedFileName = SuggestedFileName, DefaultExtension = defaultExtension, FileTypeChoices = ParseWpfFilter(filters) };
+        var options = new FilePickerSaveOptions 
+        { 
+            Title = title,
+            ShowOverwritePrompt = showOverwritePrompt,
+            SuggestedFileName = SuggestedFileName, 
+            DefaultExtension = defaultExtension, 
+            FileTypeChoices = ParseWpfFilter(filters) 
+        };
         if (!string.IsNullOrEmpty(startLocation)) options.SuggestedStartLocation = await topLevel.StorageProvider.TryGetFolderFromPathAsync(startLocation);
 
         var dialog = await topLevel.StorageProvider.SaveFilePickerAsync(options);

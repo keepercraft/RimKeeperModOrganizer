@@ -1,0 +1,72 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:behaviors="using:RimKeeperModOrganizerAvalonia.Behaviors"
+             xmlns:local="clr-namespace:RimKeeperModOrganizerAvalonia.Controls"
+             x:Class="RimKeeperModOrganizerAvalonia.Controls.UrlTextBox"
+			 x:Name="Root"
+             x:DataType="local:UrlTextBox">
+
+	<GroupBox Header="{Binding Header, ElementName=Root}">
+		<DockPanel LastChildFill="True">		
+			<!--<Button DockPanel.Dock="Left" ToolTip.Tip="Open" Height="27" Click="Open_Directory_Click" IsVisible="{Binding IsFile, ElementName=Root}">
+				<Viewbox>
+					<Image Source="{StaticResource FileIcon}" />
+				</Viewbox>
+			</Button>-->
+			<Button Height="27"
+				DockPanel.Dock="Left" 
+				ToolTip.Tip="Open Directory" 
+				Click="Open_Directory_Click">
+				<Viewbox>
+					<Image Source="{StaticResource FolderIcon}" />
+				</Viewbox>
+			</Button>	
+			<Button Height="27" 
+				DockPanel.Dock="Right" 
+				ToolTip.Tip="Change url text" 
+				IsEnabled="{Binding !IsReadOnly, ElementName=Root}"
+				Click="Change_Click">
+				...
+			</Button>
+			<TextBox
+				Text="{Binding UrlText, ElementName=Root, Mode=TwoWay}" 
+				IsReadOnly="{Binding IsReadOnly, ElementName=Root}" 
+				behaviors:PathValidatorBehavior.Validate="{Binding !IsReadOnly, ElementName=Root}" />
+		</DockPanel>
+	</GroupBox>
+
+</UserControl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
